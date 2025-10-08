@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jennifer Pestana - Comunicação Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        .hero h1 strong {
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .about-text strong {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        #servicos {
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center; /* Centralizando o conteúdo do card de serviço */
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-size: 1.3rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: #666;
+            text-align: left; /* Alinhando itens da lista para esquerda */
+            display: inline-block; /* Permitindo que a lista fique centralizada dentro do card */
+        }
+
+        .service-card li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Autonomia Digital Section */
+        .autonomia-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            margin: 3rem auto;
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .autonomia-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .autonomia-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .autonomia-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.25);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .portfolio-content {
+            padding: 2rem;
+        }
+
+        .portfolio-content h3 {
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+            font-size: 1.4rem;
+        }
+
+        .portfolio-type {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .portfolio-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .portfolio-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .btn-view-project {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-view-project:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-details {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-details:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .portfolio-item {
+            cursor: default;
+        }
+
+        /* Portfolio Summary Styles */
+        .portfolio-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .portfolio-summary-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-summary-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .summary-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .portfolio-summary-item h3 {
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .portfolio-summary-item p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .summary-projects {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .summary-projects span {
+            color: #667eea;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .behance-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #053eff 0%, #0057ff 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(5, 62, 255, 0.3);
+        }
+
+        .behance-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(5, 62, 255, 0.4);
+        }
+
+        /* Modal Styles (Mantidos no CSS, mas removidos do HTML) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+        /* ... outros estilos de modal omitidos para brevidade ... */
+
+        /* Contact Section */
+        #contato {
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Aumentei o gap para acomodar 3 itens */
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 3rem; 
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            text-align: center;
+            /* Adaptação para telas menores com 3 itens */
+            flex-basis: 150px; 
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .contact-item h4 {
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.7;
+        }
+
+        /* O formulário foi removido, então estas classes (form-group, submit-button, etc.)
+           não são mais usadas no HTML, mas podem ser mantidas no CSS por segurança.
+        */
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            /* ... estilos responsivos omitidos para brevidade ... */
+            .contact-methods {
+                gap: 1.5rem; /* Ajustando o espaçamento para telas menores */
+            }
+            .contact-item {
+                flex-basis: 120px; /* Garantindo que caibam 3 em uma linha pequena */
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1><strong>Jennifer Pestana</strong></h1>
+            <p class="subtitle">Relações Públicas</p>
+            <p class="tagline">Comunicação estratégica para marcas e pessoas.</p>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section id="sobre">
+        <h2>Sobre Mim</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Sou <strong>Jennifer Pestana</strong>, formada em <strong>Relações Públicas pela UFSM</strong>, e trabalho com assessoria de comunicação com foco no ambiente digital.</p>
+                <p>Além da comunicação digital, abraço as áreas de <strong>planejamento e gestão de eventos</strong>, bem como <strong>promoção de eventos culturais</strong>, unindo estratégia e criatividade para gerar conexões autênticas entre marcas e públicos.</p>
+                <p>Meu trabalho é orientado pela crença de que <strong>comunicação bem planejada transforma realidades</strong> e fortalece a presença de profissionais e empresas no digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <h2>Serviços</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💬</div>
+                <h3>Comunicação Digital</h3>
+                <ul>
+                    <li>Identidade Visual & Branding</li>
+                    <li>Landing Pages & Sites</li>
+                    <li>Calendário de Conteúdo</li>
+                    <li>Estratégias Digitais</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎉</div>
+                <h3>Eventos</h3>
+                <ul>
+                    <li>Planejamento e Gestão</li>
+                    <li>Promoção de Eventos Culturais</li>
+                    <li>Assessoria de Comunicação</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="autonomia-section">
+            <h3>✨ Projeto Autonomia Digital</h3>
+            <p>Capacito profissionais liberais e empreendedores para que tenham toda a base e conhecimento necessários para produzirem sua própria comunicação digital de forma autônoma e estratégica.</p>
+            <a href="https://claude.ai/public/artifacts/5c514dbc-a020-48d0-9416-c6cb0731ec0f" target="_blank" class="cta-button">Conheça o Projeto</a>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Conheça Meu Trabalho</h2>
+        
+        <div style="max-width: 900px; margin: 0 auto 3rem; text-align: center;">
+            <p style="font-size: 1.2rem; color: #666; line-height: 1.8; margin-bottom: 3rem;">
+                Ao longo da minha trajetória, desenvolvi projetos estratégicos de comunicação visual e branding para diversos segmentos, 
+                com foco em identidade visual, campanhas políticas, projetos institucionais e eventos culturais.
+            </p>
+        </div>
+
+        <div class="portfolio-summary">
+            <div class="portfolio-summary-item">
+                <div class="summary-icon">🗳️</div>
+                <h3>Campanhas Políticas</h3>
+                <p>Desenvolvimento completo de identidade visual para candidaturas e partidos políticos, incluindo logos, paletas de cores, templates para redes sociais e estratégias de comunicação digital para campanhas eleitorais.</p>
+                <div class="summary-projects">
+                    <span>• Vereadora Lucinda (Águas da Prata)</span>
+                    <span>• PSB Aguaí & PSB Águas da Prata</span>
+                    <span>• Mariane Ferreira - Vereadora 40444</span>
+                </div>
+            </div>
+
+            <div class="portfolio-summary-item">
+                <div class="summary-icon">📚</div>
+                <h3>Projetos Institucionais</h3>
+                <p>Comunicação visual completa para projetos de pesquisa e extensão universitária, incluindo design editorial, diagramação de relatórios, banners e materiais de divulgação de eventos acadêmicos.</p>
+                <div class="summary-projects">
+                    <span>• Projeto Justiça de Gênero - UFSM/FW</span>
+                    <span>• eBooks, banners e artes para eventos</span>
+                    <span>• Design editorial e diagramação</span>
+                </div>
+            </div>
+
+            <div class="portfolio-summary-item">
+                <div class="summary-icon">🏢</div>
+                <h3>Branding Institucional</h3>
+                <p>Criação de identidades visuais para instituições sociais e organizações, desenvolvendo marcas que comunicam valores, missão e propósito de forma clara e profissional.</p>
+                <div class="summary-projects">
+                    <span>• Lar dos Idosos São Vicente de Paulo</span>
+                    <span>• Manual de identidade visual completo</span>
+                    <span>• Aplicações da marca</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.3rem; color: #333; margin-bottom: 2rem; font-weight: 500;">
+                Para conhecer o portfólio completo com todas as artes e detalhes dos projetos:
+            </p>
+            <a href="https://www.behance.net/jenniferpestana2" target="_blank" class="behance-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 10px;">
+                    <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                </svg>
+                Ver Portfólio Completo no Behance
+            </a>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2>Contato</h2>
+        <div class="contact-content">
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">Entre em contato para conversarmos sobre seu projeto!</p>
+            
+            <div class="contact-methods">
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/5519996129603" target="_blank">(19) 99612-9603</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <h4>E-mail</h4>
+                    <a href="mailto:jennifer.pestanarp@gmail.com">jennifer.pestanarp@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📸</div>
+                    <h4>Instagram</h4>
+                    <a href="https://www.instagram.com/pestana.comunicacao/" target="_blank">@pestana.comunicacao</a>
+                </div>
+
+            </div>
+            
+            </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Jennifer Pestana - Comunicação Digital. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // O código de submissão do formulário foi removido.
+    </script>
+</body>
+</html>
